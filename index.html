@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calling Mama — Jasa Bersih-Bersih Rumah Banda Aceh</title>
+  <meta name="description" content="Calling Mama menyediakan jasa bersih-bersih rumah, setrika, bersih halaman, dan paket berlangganan di Banda Aceh & Aceh Besar. Pemesanan cepat via WhatsApp." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Navigasi Utama -->
+  <header class="site-header" id="top">
+    <div class="container nav-wrapper">
+      <a href="#beranda" class="brand" aria-label="Beranda Calling Mama">
+        <span class="brand-badge" aria-hidden="true">CM</span>
+        <span class="brand-text">
+          <strong>CALLING MAMA</strong>
+          <small>Home Cleaning Banda Aceh</small>
+        </span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Buka atau tutup menu navigasi" aria-expanded="false" aria-controls="primaryNav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Navigasi Utama">
+        <ul>
+          <li><a href="#beranda">Beranda</a></li>
+          <li><a href="#layanan">Layanan &amp; Harga</a></li>
+          <li><a href="#wilayah">Wilayah</a></li>
+          <li><a href="#tentang">Tentang Kami</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#pesan" class="nav-cta">Pesan WA</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Beranda / Hero -->
+    <section class="hero" id="beranda">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="eyebrow">Berdiri Sejak 2023 • Banda Aceh &amp; Aceh Besar</span>
+          <h1>Rumah Bersih &amp; Rapi Tanpa Ribet Menunggu Balasan</h1>
+          <p class="hero-desc">
+            Layanan bantuan rumah tangga berbasis paket per jam dan berlangganan dari <strong>Calling Mama</strong>.
+            Cek daftar paket, pastikan wilayah Anda terjangkau, lalu pesan langsung ke WhatsApp.
+          </p>
+          <div class="hero-actions">
+            <a href="#layanan" class="btn btn-primary">Lihat Paket &amp; Harga</a>
+            <a href="https://wa.me/6285362638372?text=Halo%20Calling%20Mama%2C%20saya%20ingin%20bertanya%20dan%20memesan%20jasa%20kebersihan." target="_blank" rel="noopener noreferrer" class="btn btn-outline" id="heroWaBtn">
+              Chat WhatsApp Sekarang
+            </a>
+          </div>
+          <ul class="hero-highlights" aria-label="Keunggulan Layanan">
+            <li><strong>2 Petugas</strong> per kunjungan</li>
+            <li><strong>Senin–Minggu</strong> (09.00–18.00 WIB)</li>
+            <li><strong>Pricelist 2026</strong> transparan</li>
+          </ul>
+        </div>
+
+        <aside class="hero-card" aria-label="Ringkasan Paket Unggulan">
+          <div class="hero-card-header">
+            <span class="tag">Pricelist 2026</span>
+            <h2>Paket Populer</h2>
+          </div>
+          <ul class="featured-list" id="featuredPackages"></ul>
+          <div class="hero-card-footer">
+            <small>Operasional: Komplek BTN Ajuen, Kec. Peukan Bada, Aceh Besar</small>
+            <a href="#pesan" class="text-link">Isi form pemesanan cepat &rarr;</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Layanan & Harga + Filter -->
+    <section class="section" id="layanan">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Daftar Layanan &amp; Tarif</span>
+          <h2>Paket Layanan Calling Mama (2026)</h2>
+          <p>Pilih kategori layanan di bawah ini untuk melihat durasi, jumlah petugas, dan harga paket.</p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter kategori layanan">
+          <button type="button" class="filter-btn active" data-category="all">Semua Paket</button>
+          <button type="button" class="filter-btn" data-category="bersih-bersih">Bersih-Bersih</button>
+          <button type="button" class="filter-btn" data-category="setrika">Setrika</button>
+          <button type="button" class="filter-btn" data-category="halaman">Halaman</button>
+          <button type="button" class="filter-btn" data-category="berlangganan">Berlangganan</button>
+        </div>
+
+        <div class="package-grid" id="packageGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Wilayah Layanan -->
+    <section class="section section-alt" id="wilayah">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Cakupan Area</span>
+          <h2>Wilayah Layanan</h2>
+          <p>Pekerjaan dilakukan langsung di lokasi pelanggan. Hubungi admin untuk konfirmasi jarak dan jadwal kunjungan.</p>
+        </div>
+
+        <div class="area-layout">
+          <div class="area-card">
+            <h3>Area Utama &amp; Sekitarnya</h3>
+            <p>
+              Berbasis di <strong>Komplek BTN Ajuen, Kec. Peukan Bada, Aceh Besar</strong>, layanan menjangkau area
+              <strong>Kota Banda Aceh</strong> dan <strong>Kabupaten Aceh Besar</strong> sesuai ketersediaan jadwal tim.
+            </p>
+            <ul class="area-tags" id="areaList"></ul>
+          </div>
+
+          <div class="area-note">
+            <h3>Catatan Penjadwalan</h3>
+            <p>
+              Tim beroperasi setiap <strong>Senin sampai Minggu pukul 09.00 – 18.00 WIB</strong> (dengan pengaturan janji temu).
+              Jika lokasi Anda berada di area pinggiran, tim akan menginformasikan kepastian jadwal saat konfirmasi via WhatsApp.
+            </p>
+            <a href="#pesan" class="btn btn-primary btn-sm">Cek Jadwal &amp; Pesan</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tentang Kami & Galeri -->
+    <section class="section" id="tentang">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Profil Usaha</span>
+          <h2>Tentang Calling Mama</h2>
+          <p>UMKM jasa bantuan rumah tangga yang mengutamakan kerapian, kejelasan paket, dan komunikasi yang ramah.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-info">
+            <h3>Dikelola oleh Ibu Asri Mustikarani</h3>
+            <p>
+              Berdiri sejak tahun 2023, Calling Mama membantu keluarga, pekerja kantoran, dan penghuni kos di Banda Aceh
+              serta Aceh Besar merawat kebersihan rumah, menyetrika pakaian, dan merapikan halaman.
+            </p>
+            <dl class="info-list">
+              <div>
+                <dt>Jam Operasional</dt>
+                <dd>Senin – Minggu, 09.00 – 18.00 WIB (janji temu)</dd>
+              </div>
+              <div>
+                <dt>Dukungan Tim</dt>
+                <dd>Tim 4 petugas (2 petugas per paket layanan)</dd>
+              </div>
+              <div>
+                <dt>Basis Operasional</dt>
+                <dd>Komplek BTN Ajuen, Kec. Peukan Bada, Aceh Besar</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="gallery-grid" aria-label="Dokumentasi Aktivitas dan Perlengkapan Calling Mama">
+            <figure class="gallery-item">
+              <div class="gallery-placeholder" role="img" aria-label="Peralatan dan perlengkapan kebersihan Calling Mama">
+                <span>Peralatan &amp; Bahan</span>
+              </div>
+              <figcaption>Peralatan pembersih lantai, sapu, pel, dan perlengkapan kerja tim.</figcaption>
+            </figure>
+
+            <figure class="gallery-item">
+              <div class="gallery-placeholder" role="img" aria-label="Petugas Calling Mama berseragam saat bekerja membersihkan area dapur">
+                <span>Bersih Interior</span>
+              </div>
+              <figcaption>Pembersihan ruang keluarga, kamar, dan area dapur sesuai durasi paket.</figcaption>
+            </figure>
+
+            <figure class="gallery-item">
+              <div class="gallery-placeholder" role="img" aria-label="Petugas Calling Mama berseragam saat merapikan area halaman">
+                <span>Perapian Halaman</span>
+              </div>
+              <figcaption>Pembersihan dan perapian halaman rumah dengan tim berseragam.</figcaption>
+            </figure>
+
+            <figure class="gallery-item">
+              <div class="gallery-placeholder" role="img" aria-label="Layanan menyetrika pakaian rapi per paket">
+                <span>Setrika Rapi</span>
+              </div>
+              <figcaption>Layanan menyetrika pakaian rumah tangga sesuai durasi paket.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-alt" id="faq">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Tanya Jawab</span>
+          <h2>Pertanyaan yang Sering Diajukan (FAQ)</h2>
+          <p>Informasi ringkas seputar alur pemesanan, durasi, dan ketentuan layanan.</p>
+        </div>
+
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- Pesan / Kontak -->
+    <section class="section" id="pesan">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Pemesanan Langsung</span>
+          <h2>Pesan Layanan &amp; Kontak</h2>
+          <p>Lengkapi detail di bawah ini agar pesan pemesanan tersusun rapi saat diteruskan ke WhatsApp Calling Mama.</p>
+        </div>
+
+        <div class="contact-layout">
+          <form class="booking-form" id="bookingForm" novalidate>
+            <div class="form-group">
+              <label for="customerName">Nama Panggilan <span class="req">*</span></label>
+              <input type="text" id="customerName" name="customerName" placeholder="Contoh: Ibu Rina / Dina" required />
+              <small class="error-msg" id="nameError" aria-live="polite"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="customerArea">Kecamatan / Wilayah <span class="req">*</span></label>
+              <input type="text" id="customerArea" name="customerArea" placeholder="Contoh: Peukan Bada, Syiah Kuala, Baiturrahman" required />
+              <small class="error-msg" id="areaError" aria-live="polite"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="packageSelect">Pilih Paket Layanan <span class="req">*</span></label>
+              <select id="packageSelect" name="packageSelect" required></select>
+              <small class="error-msg" id="packageError" aria-live="polite"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="preferredDate">Rencana Hari / Jam <span class="req">*</span></label>
+              <input type="text" id="preferredDate" name="preferredDate" placeholder="Contoh: Jumat, 10.00 WIB" required />
+              <small class="error-msg" id="dateError" aria-live="polite"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="customerNotes">Catatan Tambahan (Opsional)</label>
+              <textarea id="customerNotes" name="customerNotes" rows="3" placeholder="Contoh: fokus bersih ruang tamu dan 2 kamar mandi"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Kirim Pesanan ke WhatsApp</button>
+          </form>
+
+          <aside class="contact-channels">
+            <div class="channel-card">
+              <h3>Kanal Resmi Calling Mama</h3>
+              <p>Hubungi admin/owner langsung melalui WhatsApp atau pantau update kegiatan di media sosial resmi:</p>
+
+              <ul class="channel-list">
+                <li>
+                  <strong>WhatsApp:</strong>
+                  <a href="https://wa.me/6285362638372?text=Halo%20Calling%20Mama%2C%20saya%20ingin%20bertanya%20info%20layanan." target="_blank" rel="noopener noreferrer">
+                    0853-6263-8372
+                  </a>
+                </li>
+                <li>
+                  <strong>Instagram:</strong>
+                  <a href="https://www.instagram.com/callingmama.co" target="_blank" rel="noopener noreferrer">@callingmama.co</a>
+                </li>
+                <li>
+                  <strong>TikTok:</strong>
+                  <a href="https://www.tiktok.com/@jasabersihrumahbandaaceh" target="_blank" rel="noopener noreferrer">@jasabersihrumahbandaaceh</a>
+                </li>
+              </ul>
+
+              <div class="privacy-box">
+                <strong>Catatan Privasi:</strong> Website ini tidak menyimpan maupun menampilkan data pribadi pelanggan secara publik. Detail pesanan langsung Anda kirimkan ke chat WhatsApp Calling Mama.
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="yearNow"></span> Calling Mama — Jasa Bersih-Bersih Rumah Banda Aceh. Semua hak dilindungi.</p>
+      <a href="#top">Kembali ke atas &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- Tombol WhatsApp Mengambang di Semua Bagian -->
+  <a
+    href="https://wa.me/6285362638372?text=Halo%20Calling%20Mama%2C%20saya%20ingin%20memesan%20jasa%20kebersihan."
+    class="floating-wa"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat Calling Mama via WhatsApp"
+  >
+    <span>WA Calling Mama</span>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
